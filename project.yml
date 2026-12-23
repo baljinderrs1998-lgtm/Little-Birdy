@@ -9,7 +9,7 @@ targets:
     sources: [LittleBirdy]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.littlebirdy.impossiblesky
+        PRODUCT_BUNDLE_IDENTIFIER: Com.littlebirdy.impossiblesky
         PRODUCT_NAME: LittleBirdy
         MARKETING_VERSION: "1.0"
         CURRENT_PROJECT_VERSION: "1"
