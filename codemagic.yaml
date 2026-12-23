@@ -10,13 +10,19 @@ workflows:
         script: |
           mkdir -p LittleBirdy/Assets.xcassets/AppIcon.appiconset
           mv LittleBirdyApp.swift game.html LittleBirdy/ 2>/dev/null || true
-          mv icon-1024.png LittleBirdy/Assets.xcassets/AppIcon.appiconset/ 2>/dev/null || true
+          mv icon-1024.dat LittleBirdy/Assets.xcassets/AppIcon.appiconset/icon-1024.png 2>/dev/null || mv icon-1024.png LittleBirdy/Assets.xcassets/AppIcon.appiconset/ 2>/dev/null || true
           mv icon-contents.json LittleBirdy/Assets.xcassets/AppIcon.appiconset/Contents.json 2>/dev/null || true
           ls -R LittleBirdy
       - name: Generate Xcode project
         script: |
           brew install xcodegen
           xcodegen generate
+      - name: Set up code signing
+        script: |
+          keychain initialize
+          app-store-connect fetch-signing-files com.littlebirdy.impossiblesky --type IOS_APP_STORE --create
+          keychain add-certificates
+          xcode-project use-profiles
       - name: Build IPA
         script: |
           xcode-project build-ipa --project LittleBirdy.xcodeproj --scheme LittleBirdy
