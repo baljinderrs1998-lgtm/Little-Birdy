@@ -1,6 +1,8 @@
 workflows:
   ios-release:
     name: Little Birdy iOS
+    integrations:
+      app_store_connect: Codemagic
     environment:
       xcode: latest
       groups:
@@ -19,8 +21,10 @@ workflows:
           xcodegen generate
       - name: Set up code signing
         script: |
+          set -e
           keychain initialize
-          app-store-connect fetch-signing-files com.littlebirdy.impossiblesky --type IOS_APP_STORE --create
+          export CERTIFICATE_PRIVATE_KEY="$(echo "$CERTIFICATE_PRIVATE_KEY_B64" | base64 --decode)"
+          app-store-connect fetch-signing-files com.littlebirdy.impossiblesky --type IOS_APP_STORE --certificate-key @env:CERTIFICATE_PRIVATE_KEY --create
           keychain add-certificates
           xcode-project use-profiles
       - name: Build IPA
@@ -30,7 +34,5 @@ workflows:
       - build/ios/ipa/*.ipa
     publishing:
       app_store_connect:
-        api_key: $APP_STORE_CONNECT_PRIVATE_KEY
-        key_id: $APP_STORE_CONNECT_KEY_IDENTIFIER
-        issuer_id: $APP_STORE_CONNECT_ISSUER_ID
+        auth: integration
         submit_to_testflight: true
