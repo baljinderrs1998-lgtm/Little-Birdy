@@ -1,0 +1,30 @@
+workflows:
+  ios-release:
+    name: Little Birdy iOS
+    environment:
+      xcode: latest
+      groups:
+        - appstore
+    scripts:
+      - name: Arrange project files
+        script: |
+          mkdir -p LittleBirdy/Assets.xcassets/AppIcon.appiconset
+          mv LittleBirdyApp.swift game.html LittleBirdy/ 2>/dev/null || true
+          mv icon-1024.png LittleBirdy/Assets.xcassets/AppIcon.appiconset/ 2>/dev/null || true
+          mv icon-contents.json LittleBirdy/Assets.xcassets/AppIcon.appiconset/Contents.json 2>/dev/null || true
+          ls -R LittleBirdy
+      - name: Generate Xcode project
+        script: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Build IPA
+        script: |
+          xcode-project build-ipa --project LittleBirdy.xcodeproj --scheme LittleBirdy
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        api_key: $APP_STORE_CONNECT_PRIVATE_KEY
+        key_id: $APP_STORE_CONNECT_KEY_IDENTIFIER
+        issuer_id: $APP_STORE_CONNECT_ISSUER_ID
+        submit_to_testflight: true
