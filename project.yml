@@ -12,8 +12,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: Com.littlebirdy.impossiblesky
         PRODUCT_NAME: LittleBirdy
         MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "2"
-        TARGETED_DEVICE_FAMILY: "1,2"
+        CURRENT_PROJECT_VERSION: "3"
+        TARGETED_DEVICE_FAMILY: "1"
         INFOPLIST_KEY_UILaunchScreen_Generation: "YES"
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: "NO"
